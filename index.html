@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makan Bergizi Gratis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+
+
+
+/* --- REUSABLE COMPONENTS --- */
+.container { 
+    width: 80%; /* Mengatur lebar kontainer menjadi 80% dari lebar parent */
+    max-width: 1200px; /* Memastikan kontainer tidak melebihi 1200px */
+    margin: 0 auto; padding: 0 20px; 
+}
+.btn {
+    padding: 12px 24px; border-radius: 50px; font-weight: 600;
+    transition: all 0.3s ease; display: inline-block; cursor: pointer;
+}
+
+
+
+
+        /* --- RESET & GLOBAL VARIABLES --- */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Cegah scroll saat animasi intro berjalan */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            overflow: hidden; 
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        /* --- INTRO / SPLASH SCREEN ANIMATION --- */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+        .splash-logo-text {
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            animation: pulseText 1.5s infinite alternate;
+        }
+        .splash-line {
+            width: 0; height: 3px;
+            background-color: var(--primary);
+            margin-top: 15px;
+            animation: expandLine 2s forwards ease-in-out;
+        }
+        @keyframes pulseText {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 20px rgba(37, 99, 235, 0.5); }
+        }
+        @keyframes expandLine {
+            0% { width: 0; }
+            100% { width: 150px; }
+        }
+        .hide-splash { opacity: 0; visibility: hidden; }
+
+        /* --- ANIMASI SCROLL (FADE IN) --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- REUSABLE COMPONENTS --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn {
+            padding: 12px 24px; border-radius: 50px; font-weight: 600;
+            transition: all 0.3s ease; display: inline-block; cursor: pointer;
+        }
+        .btn-primary { background: var(--primary); color: white; border: none; }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3); }
+        .btn-outline { border: 2px solid white; color: white; background: transparent; }
+        .btn-outline:hover { background: white; color: var(--text-dark); }
+        .btn-outline-dark { border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline-dark:hover { background: var(--primary); color: white; }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; z-index: 1000;
+            transition: background 0.3s ease, padding 0.3s ease;
+            color: white;
+        }
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .nav-brand a { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .nav-brand img { height: 35px; border-radius: 5px; }
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        .nav-links { display: flex; gap: 25px; }
+        
+        /* Hover & Active state untuk Navigasi */
+        .nav-links a { position: relative; font-weight: 500; padding-bottom: 5px; transition: color 0.3s ease; }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: 0; left: 0; background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: #e2e8f0; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 120vh;
+            background: linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)), 
+                        url('2.jpeg') no-repeat center center/cover;
+            display: flex; flex-direction: column; justify-content: center;
+            color: white; padding-top: 80px;
+        }
+        .hero-top-text { text-align: center; margin-bottom: 80px; }
+        .hero-top-text h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
+        .hero-bottom-content { max-width: 650px; }
+        .hero-bottom-content h2 { font-size: 2.5rem; line-height: 1.2; margin: 10px 0 20px 0; }
+        .hero-btns { display: flex; gap: 15px; }
+
+        /* --- TENTANG PROGRAM --- */
+        .section-padding { padding: 100px 0; }
+        .badge { background: #e0e7ff; color: var(--primary); padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-top: 40px; }
+        
+        /* Efek Hover Gambar */
+        .about-image { overflow: hidden; border-radius: 40px; }
+        .about-image img { 
+            width: 100%; aspect-ratio: 1/1; 
+            transition: transform 0.5s ease; 
+        }
+        .about-image:hover img { transform: scale(1.05); }
+
+        .benefit-item { display: flex; gap: 20px; margin-bottom: 25px; padding: 15px; border-radius: 12px; transition: background 0.3s ease; }
+        .benefit-item:hover { background: var(--bg-light); }
+        .benefit-icon { width: 50px; height: 50px; background: #e0e7ff; border-radius: 12px; flex-shrink: 0; display: flex; justify-content: center; align-items: center; color: var(--primary); font-weight: bold; }
+
+        /* --- STATISTIK --- */
+        .stats-section { background: var(--bg-light); text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+        .stat-card { 
+            background: white; padding: 40px; border-radius: 20px; text-align: left; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .stat-card h3 { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+
+        /* --- BENTO GRID (PENERIMA MANFAAT) --- */
+        .bento-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 50px; }
+        .bento-card { 
+            border-radius: 24px; padding: 35px; overflow: hidden; position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bento-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        
+        .card-siswa { grid-column: span 1; background: #eff6ff; display: flex; align-items: center; justify-content: space-between; }
+        .card-siswa img { border-radius: 15px; width: 140px; height: 140px; object-fit: cover; flex-shrink: 0; margin-left: 20px; }
+        .card-balita { grid-column: span 1; background: white; border: 1px solid #e2e8f0; }
+        .card-ibu { grid-column: span 1; background: white; border: 1px solid #e2e8f0; }
+        .card-dapur { grid-column: span 1; background: #0f172a; color: white; display: flex; flex-direction: column; justify-content: center; }
+        .card-dapur-img { margin-top: 25px; height: 120px; border-radius: 12px; background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000') center/cover; opacity: 0.8; }
+
+        /* --- FOOTER CTA --- */
+        .footer-cta { background: #eff6ff; text-align: center; padding: 100px 0; }
+        .footer-cta h2 { font-size: 2.5rem; margin-bottom: 30px; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .about-grid, .stats-grid, .bento-grid { grid-template-columns: 1fr; }
+            .card-siswa { flex-direction: column-reverse; align-items: start; }
+            .card-siswa img { width: 100%; height: 200px; margin-left: 0; margin-top: 20px; }
+            .hero-top-text h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Sembunyikan menu di mobile sementara */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SPLASH SCREEN (INTRO ANIMATION) -->
+    <div id="splash-screen">
+        <h1 class="splash-logo-text">MBG</h1>
+        <div class="splash-line"></div>
+    </div>
+
+    <!-- 2. NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="nav-brand">
+            <a href="2.jpeg">
+                <!-- Ganti dengan URL Logo Anda -->
+                <img src="logo.jpeg">
+                MBG Kita
+            </a>
+        </div>
+        <div class="nav-right">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#beranda" class="nav-item active">Beranda</a></li>
+                    <li><a href="#tentang" class="nav-item">Tentang</a></li>
+                    <li><a href="#statistik" class="nav-item">Statistik</a></li>
+                    <li><a href="#penerima" class="nav-item">Penerima</a></li>
+                </ul>
+            </nav>
+            <a href="#kontak" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">Hubungi Kami</a>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="beranda" class="hero">
+        <div class="container fade-in-section">
+            
+            <div class="hero-bottom-content">
+                <span style="color: #93c5fd; font-weight: 600; letter-spacing: 1px;">BADAN GIZI NASIONAL</span>
+                <h2>Makan Bergizi Gratis untuk Indonesia yang Lebih Kuat</h2>
+                <p style="margin-bottom: 30px; font-size: 1.1rem; color: #e2e8f0;">Mewujudkan generasi emas Indonesia melalui pemenuhan gizi seimbang bagi anak sekolah, balita, dan ibu hamil di seluruh pelosok negeri.</p>
+                <div class="hero-btns">
+                    <a href="#" class="btn btn-primary">Gabung Kemitraan</a>
+                    <a href="#" class="btn btn-outline">Pelajari Alur Kerja</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TENTANG PROGRAM -->
+    <section id="tentang" class="section-padding">
+        <div class="container fade-in-section">
+            <span class="badge">Tentang Program</span>
+            <h2 style="font-size: 2.2rem; margin-top: 10px;">Apa Itu Makan Bergizi Gratis?</h2>
+            
+            <div class="about-grid">
+                <div class="about-image">
+                    <!-- Placeholder Anak Sekolah Makan -->
+                    <img src="1.jpeg" alt="Program MBG">
+                </div>
+                <div class="about-content">
+                    <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--text-light);">Makan Bergizi Gratis (MBG) adalah program unggulan pemerintah Indonesia yang dikelola oleh <strong>Badan Gizi Nasional</strong>. Program ini bertujuan memberikan asupan makan siang bergizi secara cuma-cuma.</p>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">1</div>
+                        <div>
+                            <strong style="font-size: 1.1rem;">Ketahanan Pangan</strong>
+                            <p style="color: var(--text-light); margin-top: 5px;">Menjamin ketersediaan pangan berkualitas bagi generasi masa depan Indonesia.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">2</div>
+                        <div>
+                            <strong style="font-size: 1.1rem;">Bahan Lokal</strong>
+                            <p style="color: var(--text-light); margin-top: 5px;">Mengutamakan hasil tani lokal untuk memberdayakan ekonomi masyarakat sekitar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. STATISTIK -->
+    <section id="statistik" class="section-padding stats-section">
+        <div class="container fade-in-section">
+            <h2 style="font-size: 2.2rem;">Dampak Nyata Program MBG</h2>
+            <p style="color: var(--text-light); margin-top: 10px;">Transparansi distribusi dan capaian nutrisi nasional secara real-time.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>12.5jt+</h3>
+                    <p style="font-weight: 600; font-size: 1.1rem;">Jutaan Siswa Terjangkau</p>
+                    <p style="color: var(--text-light); margin-top: 10px; font-size: 0.9rem;">Mendapatkan asupan gizi setiap hari secara konsisten.</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100%</h3>
+                    <p style="font-weight: 600; font-size: 1.1rem;">Nutrisi Terstandar</p>
+                    <p style="color: var(--text-light); margin-top: 10px; font-size: 0.9rem;">Verifikasi ahli gizi dan standar kesehatan nasional.</p>
+                </div>
+                <div class="stat-card">
+                    <h3>514</h3>
+                    <p style="font-weight: 600; font-size: 1.1rem;">Distribusi Nasional</p>
+                    <p style="color: var(--text-light); margin-top: 10px; font-size: 0.9rem;">Menjangkau seluruh kota dan kabupaten di wilayah Indonesia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PENERIMA MANFAAT (BENTO) -->
+    <section id="penerima" class="section-padding">
+        <div class="container fade-in-section">
+            <h2 style="text-align: center; font-size: 2.2rem;">Penerima Manfaat</h2>
+            <p style="text-align: center; color: var(--text-light); margin-top: 10px;">Fokus utama distribusi gizi untuk membangun fondasi kesehatan bangsa.</p>
+
+            <div class="bento-grid">
+                <!-- Siswa -->
+                <div class="bento-card card-siswa">
+                    <div>
+                        <span class="badge" style="background: #2563eb; color: white;">Prioritas Utama</span>
+                        <h3 style="font-size: 1.8rem; margin: 15px 0 10px 0;">Siswa & Pelajar</h3>
+                        <p style="color: var(--text-light);">Mendukung fokus belajar dan pertumbuhan fisik yang optimal di lingkungan sekolah.</p>
+                    </div>
+                    <!-- Placeholder Siswa -->
+                    <img src="3.jpeg" alt="Siswa">
+                </div>
+
+                <!-- Balita -->
+                <div class="bento-card card-balita">
+                    <div class="benefit-icon" style="margin-bottom: 20px;">👶</div>
+                    <h3 style="margin-bottom: 10px;">Balita</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Mencegah stunting dan memastikan 1000 hari pertama kehidupan berjalan optimal.</p>
+                </div>
+
+                <!-- Ibu Hamil -->
+                <div class="bento-card card-ibu">
+                    <div class="benefit-icon" style="margin-bottom: 20px;">🤰</div>
+                    <h3 style="margin-bottom: 10px;">Ibu Hamil</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem;">Suplemen gizi tambahan untuk kesehatan ibu dan kecerdasan janin sejak dalam kandungan.</p>
+                </div>
+
+                <!-- Dapur Sentral -->
+                <div class="bento-card card-dapur">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Jejaring Dapur Sentral</h3>
+                    <p style="color: #cbd5e1; font-size: 0.95rem;">Sistem logistik terintegrasi untuk menjamin kesegaran makanan di setiap wilayah nusantara.</p>
+                    <div class="card-dapur-img"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER CTA -->
+    <section class="footer-cta fade-in-section">
+        <div class="container">
+            <h2>Mari Berkontribusi untuk<br>Indonesia yang Lebih Baik</h2>
+            <p style="color: var(--text-light); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Informasi kemitraan bagi UMKM, pemasok bahan pangan lokal, dan sekolah yang ingin bergabung.</p>
+            <div class="hero-btns" style="justify-content: center;">
+                <a href="#" class="btn btn-primary">Gabung Kemitraan</a>
+                <a href="#" class="btn btn-outline-dark">Pelajari Alur Kerja</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // 1. Logika Splash Screen / Intro Animation
+        window.addEventListener('load', () => {
+            // Beri waktu 2 detik untuk animasi intro sebelum masuk ke halaman utama
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('hide-splash');
+                // Kembalikan kemampuan scroll setelah intro selesai
+                document.body.style.overflow = 'auto';
+            }, 2000); 
+        });
+
+        // 2. Logika Efek Scroll Fade-In menggunakan Intersection Observer
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Animasi mulai saat 15% elemen terlihat
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Stop observe jika sudah terlihat (agar animasi tidak berulang terus)
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-section');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // 3. Logika Navbar Transparan menjadi Solid saat di-scroll & Active Menu Hover
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            // Ubah background navbar
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Update status 'active' pada menu navigasi berdasarkan section yang sedang dilihat
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
